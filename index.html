@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fa_IR" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>product cart with tailwind</title>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+</head>
+
+<body class="bg-slate-100 font-[vazir] dark:bg-black">
+    <!-- dark mode -->
+    <label class="cursor-pointer absolute left-5 top-5 bg-slate-300 dark:bg-slate-700 dark:ring-2 dark:ring-slate-600 p-1 w-14 rounded-full" for="move">
+        <input class="peer/move" type="checkbox" hidden id="move">
+        <div class="bg-white dark:bg-slate-900 size-6 rounded-full peer-checked/move:-translate-x-full duration-200"></div>
+    </label>
+
+
+    <div class="flex flex-col sm:flex-row sm:w-[600px] sm:h-[350px] gap-4 w-[370px] bg-white dark:bg-slate-800 shadow-xl shadow-slate-200 dark:shadow-none dark:border dark:border-gray-700 rounded-3xl p-2 sm:p-3 absolute top-[50%] right-[50%] translate-x-[50%] -translate-y-[50%]">
+        <div class="w-full h-[230px] rounded-2xl bg-gradient-to-r from-blue-400 to-blue-700"></div>
+        <div class="flex flex-col gap-4 px-2 py-1">
+            <div class="flex items-center justify-between dark:*:text-white">
+                <h2 class="text-lg text-black font-semibold tracking-tight">عنوان کارت محصول</h2>
+                <h4 class="text-black text-base font-bold">145 هزارتومان</h4>
+            </div>
+
+            <div>
+                <p class="text-slate-500 dark:text-slate-400 text-sm/6">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله</p>
+            </div>
+
+            <div>
+                <h4 class="tracking-tight text-black dark:text-slate-200">انتخاب رنگ</h4>
+                <div class="flex gap-2 mt-2 *:rounded *:size-5 *:block *:duration-200">
+                    <span class="bg-red-500 hover:bg-red-600 active:ring-2 active:ring-red-300"></span>
+                    <span class="bg-green-500 hover:bg-green-600 active:ring-2 active:ring-green-300"></span>
+                    <span class="bg-blue-500 hover:bg-blue-600 active:ring-2 active:ring-blue-300"></span>
+                    <span class="bg-slate-500 hover:bg-slate-600 active:ring-2 active:ring-slate-300"></span>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-black dark:text-slate-200">سایز</h4>
+                <div class="cursor-default flex gap-3 mt-2 *:border *:border-slate-200 *:text-sm *:px-2 *:py-1 *:rounded *:text-black *:duration-200 dark:*:text-white dark:*:border-slate-700">
+                    <span class="hover:opacity-60">S</span>
+                    <span class="hover:opacity-60">M</span>
+                    <span class="hover:opacity-60">L</span>
+                    <span class="hover:opacity-60">XL</span>
+                    <span class="hover:opacity-60">XXL</span>
+                    <span class="hover:opacity-60">XXXL</span>
+                </div>
+            </div>
+
+            <div class="flex gap-3">
+                <a class="text-base bg-blue-500 text-white block text-center py-2 hover:bg-blue-600 duration-200 rounded-lg shrink-0 grow-[2]" href="#">افزودن به سبد خرید</a>
+                <label for="save" class="bg-blue-500 group text-white grid place-content-center hover:bg-blue-600 duration-200 rounded-full size-10" href="#">
+                    <input class="peer/save" type="checkbox" id="save" hidden>
+                    <svg  class="size-6 peer-checked/save:fill-rose-500 peer-checked/save:stroke-rose-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+                    </svg>                      
+                </label>
+            </div>
+        </div>
+    </div>
+
+</body>
+<script>
+
+    document.querySelector("label").addEventListener("click", function() {
+    const isChecked = document.getElementById("move").checked;
+    if (isChecked) {
+        document.querySelector("html").classList.add("dark");
+    } else {
+        document.querySelector("html").classList.remove("dark");
+    }
+});
+</script>
+</html>
